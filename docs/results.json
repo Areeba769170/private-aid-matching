@@ -1,0 +1,108 @@
+{
+  "machine": {
+    "python": "3.13.18",
+    "cpu_cores": 2,
+    "note": "two processes on one machine, no network delay"
+  },
+  "full_protocol": [
+    {
+      "records_per_side": 10,
+      "comparisons": 100,
+      "offline_seconds": 4.509103445999983,
+      "online_seconds": 0.005516996999972434,
+      "offline_bytes": 23790588,
+      "online_bytes": 165890,
+      "online_rounds": 15
+    },
+    {
+      "records_per_side": 20,
+      "comparisons": 400,
+      "offline_seconds": 6.2128496800000335,
+      "online_seconds": 0.006581197000002703,
+      "offline_bytes": 73993978,
+      "online_bytes": 335866,
+      "online_rounds": 17
+    },
+    {
+      "records_per_side": 50,
+      "comparisons": 2500,
+      "offline_seconds": 13.731696836999959,
+      "online_seconds": 0.013668137000024672,
+      "offline_bytes": 383477248,
+      "online_bytes": 870420,
+      "online_rounds": 19
+    }
+  ],
+  "online_only_dealer": [
+    {
+      "records_per_side": 100,
+      "comparisons": 10000,
+      "offline_seconds": 2.200000039920269e-07,
+      "online_seconds": 0.05518241800001533,
+      "offline_bytes": 0,
+      "online_bytes": 1843326,
+      "online_rounds": 21
+    },
+    {
+      "records_per_side": 300,
+      "comparisons": 90000,
+      "offline_seconds": 3.89000035738718e-07,
+      "online_seconds": 0.3542961859999991,
+      "offline_bytes": 0,
+      "online_bytes": 6759976,
+      "online_rounds": 25
+    },
+    {
+      "records_per_side": 1000,
+      "comparisons": 1000000,
+      "offline_seconds": 2.3300003704207484e-07,
+      "online_seconds": 3.3492505240000128,
+      "offline_bytes": 0,
+      "online_bytes": 36883250,
+      "online_rounds": 27
+    }
+  ],
+  "accuracy": {
+    "impostor_pairs": 400000000,
+    "genuine_pairs": 200000,
+    "noise_mean_assumed": 0.18,
+    "rows": [
+      {
+        "threshold": 0.28,
+        "false_matches_counted": 0,
+        "false_match_rate_model": 6.671586523901851e-13,
+        "missed_match_rate": 0.073605
+      },
+      {
+        "threshold": 0.3,
+        "false_matches_counted": 0,
+        "false_match_rate_model": 6.568655483661883e-11,
+        "missed_match_rate": 0.04508
+      },
+      {
+        "threshold": 0.32,
+        "false_matches_counted": 2,
+        "false_match_rate_model": 4.040791261421021e-09,
+        "missed_match_rate": 0.02583
+      },
+      {
+        "threshold": 0.34,
+        "false_matches_counted": 42,
+        "false_match_rate_model": 1.5824049653383568e-07,
+        "missed_match_rate": 0.01447
+      },
+      {
+        "threshold": 0.36,
+        "false_matches_counted": 1658,
+        "false_match_rate_model": 4.010442188299087e-06,
+        "missed_match_rate": 0.00784
+      },
+      {
+        "threshold": 0.38,
+        "false_matches_counted": 27857,
+        "false_match_rate_model": 6.676906067036742e-05,
+        "missed_match_rate": 0.004085
+      }
+    ]
+  }
+}

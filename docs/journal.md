@@ -63,3 +63,28 @@ functionality the protocol computes, who learns the output, and what is hidden.
 Before committing to a technique, do a short, honest scan of existing work on
 biometric template protection and fuzzy/threshold PSI, and summarize it in
 `research/notes/` so we build on what exists rather than reinventing it.
+
+---
+
+## Entry 2 — Phases 2 and 3: a working protocol
+
+*December 2026. Developed with an AI assistant (Claude).*
+
+**Decisions made** (details in `03-technical-model.md`):
+
+- A protected template is a secret share, not a transformed biometric.
+- Each organisation learns one bit per own record, and not which record matched.
+- Triples are made with oblivious transfer, so no trusted third party is needed.
+
+**What went wrong on the way.**
+
+- The first synthetic data was wrong. Impostor distances spread too little (0.0226 instead of
+  0.0317), because XORing two correlated codes weakens the correlation. A test against published
+  iris statistics caught it. With the wrong data, the false match rate would have looked far too good.
+- Noise was first added to both captures, which doubled it. The noise level now means the distance
+  between two captures.
+
+**What we learned.** Secret-shared storage between two parties is already in Janus (S&P 2024), so it is
+not a new idea here. What differs is matching two whole lists at once.
+
+**Next.** Make the offline phase cheaper. It is what stops this from scaling.

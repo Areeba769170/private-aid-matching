@@ -59,31 +59,67 @@ people. It would be self-defeating to be careless with that same data. Therefore
 
 ## Status
 
-**Phase 1 — Problem definition.** See [`docs/`](docs/).
+Phases 1 to 3 are done. This is a **research prototype**: honest-but-curious security, synthetic
+data only, not audited. Do not use it with real people's data.
 
-- [x] Motivation and human stakes — [`docs/00-motivation.md`](docs/00-motivation.md)
-- [x] Problem statement — [`docs/01-problem-statement.md`](docs/01-problem-statement.md)
-- [x] Threat model — [`docs/02-threat-model.md`](docs/02-threat-model.md)
-- [ ] Phase 2 — Technical model (inputs, parties, functionality)
-- [ ] Phase 3 — Prototype on synthetic data + benchmarks
+- [x] Motivation and human stakes — [docs/00-motivation.md](docs/00-motivation.md)
+- [x] Problem statement — [docs/01-problem-statement.md](docs/01-problem-statement.md)
+- [x] Threat model — [docs/02-threat-model.md](docs/02-threat-model.md)
+- [x] Technical model — [docs/03-technical-model.md](docs/03-technical-model.md)
+- [x] Security analysis — [docs/04-security-analysis.md](docs/04-security-analysis.md)
+- [x] Prototype and results — [docs/05-results.md](docs/05-results.md)
+- [ ] Cheaper offline phase, post-quantum base transfers, masks and rotations, malicious security
 
-A running log of decisions and reasoning lives in
-[`docs/journal.md`](docs/journal.md).
+Related work, including the Janus system this is closest to: [research/notes/related-work.md](research/notes/related-work.md).
+
+## How it works, in four lines
+
+1. At capture, each template is split into two random shares, one per organisation. The original is deleted.
+2. The two organisations compute every distance on the shares, without seeing any distance.
+3. They compare each distance with a threshold, still on shares.
+4. Each learns one bit per own record: "the other organisation has this person too". Nothing else.
+
+There is no trusted third party.
+
+## Try it
+
+```bash
+pip install -e ".[test]"
+python -m private_aid_matching.cli demo      # two organisations, two processes
+python -m private_aid_matching.cli breach    # what does a stolen database give a thief?
+pytest                                       # 25 tests
+```
+
+## Results in short
+
+| | |
+|---|---|
+| Full protocol, 50 x 50 records | 14 s and 383 MB offline, then 14 ms online |
+| Online phase only, 1,000 x 1,000 records | 3.3 s, 37 MB, 27 rounds |
+| Same answer as matching raw templates | Yes, in every run |
+| Main limit | The offline phase is too expensive for large lists |
+
+Error rates, assumptions and limits: [docs/05-results.md](docs/05-results.md).
 
 ## Repository structure
 
 ```
-private-aid-matching/
-├── README.md                     this file
-├── docs/
-│   ├── 00-motivation.md          why this matters; the human stakes
-│   ├── 01-problem-statement.md   the precise problem we solve
-│   ├── 02-threat-model.md        parties, assumptions, what is protected
-│   └── journal.md                dated log of work, decisions, open questions
-├── research/
-│   └── notes/                    summaries of papers and sources
-└── src/                          implementation (begins in Phase 3)
+docs/         motivation, problem, threat model, technical model, security, results, journal
+research/     notes on related work
+src/          the protocol
+  synthetic.py   synthetic iris-like templates
+  sharing.py     secret sharing and refresh
+  ot.py          oblivious transfer
+  triples.py     offline phase
+  matching.py    online phase
+tests/        25 tests
+benchmarks/   reproduces docs/results.json
 ```
+
+## How this was made
+
+The problem, scope and threat model (Phase 1) are by Areeba T. Shoaib. The Phase 2 and 3 design,
+code and documents were developed with an AI assistant (Claude).
 
 ## License
 
